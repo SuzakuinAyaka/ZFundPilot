@@ -304,6 +304,7 @@ describe("CSV 导出 / 模板下载错误处理", () => {
 
   it("导出成功时 toast 成功提示", async () => {
     renderPage("/transactions?tab=csv")
+    mocks.exportCsv.mockResolvedValue(true)
     fireEvent.click(screen.getByRole("button", { name: "导出为 CSV" }))
     await waitFor(() => expect(toastMocks.success).toHaveBeenCalledWith("已导出 CSV"))
   })
