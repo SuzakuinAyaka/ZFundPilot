@@ -1195,7 +1195,7 @@ function TransactionList({ onEdit, onViewFund }: { onEdit: (tx: Transaction) => 
       <CardHeader className="flex-row items-center justify-between flex-wrap gap-2">
         <CardTitle className="text-base">{t.transactions.transactionFlow}</CardTitle>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={async () => { try { await api.exportCsv(); toast.success(t.transactions.csvExported) } catch (e) { toast.error(translateBackendError(String(e))) } }}>
+          <Button variant="outline" size="sm" onClick={async () => { try { if (await api.exportCsv()) toast.success(t.transactions.csvExported) } catch (e) { toast.error(translateBackendError(String(e))) } }}>
             <FileDown className="mr-1 h-4 w-4" /> {t.transactions.exportCsv}
           </Button>
           <Button variant="destructive" size="sm" onClick={() => { setShowClearConfirm(true); setClearConfirmText("") }}>
@@ -1557,7 +1557,7 @@ function CSVImportExport() {
       <Card>
         <CardHeader><CardTitle className="text-base">{t.transactions.exportTitle}</CardTitle></CardHeader>
         <CardContent>
-          <Button variant="outline" onClick={async () => { try { await api.exportCsv(); toast.success(t.transactions.csvExported) } catch (e) { toast.error(translateBackendError(String(e))) } }}>
+          <Button variant="outline" onClick={async () => { try { if (await api.exportCsv()) toast.success(t.transactions.csvExported) } catch (e) { toast.error(translateBackendError(String(e))) } }}>
             <FileDown className="mr-1 h-4 w-4" /> {t.transactions.exportAsCsv}
           </Button>
         </CardContent>
